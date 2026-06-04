@@ -54,10 +54,4 @@ export class AuthService {
   getRole(): string | null {
     return localStorage.getItem('userRole');
   }
-  forgotPassword(email: string): Observable<any> {
-    return this.http.post<any>(`${this.base}/forgot-password`, { email });
-  }
-  resetPassword(token: string, newPassword: string): Observable<any> {
-    return this.http.post<any>(`${this.base}/reset-password`, { token, newPassword });
-  }
 }

@@ -57,26 +57,4 @@ public class AuthController {
             return ResponseEntity.status(400).body(e.getMessage());
         }
     }
-
-    @PostMapping("/forgot-password")
-    public ResponseEntity<?> forgotPassword(@RequestBody Map<String, String> request) {
-        String email = request.get("email");
-        try {
-            authService.processForgotPassword(email);
-        } catch (Exception e) {
-            // Log the error but don't tell the user the email doesn't exist for security
-            System.out.println("Forgot password attempt for non-existent or failed email: " + email);
-        }
-        return ResponseEntity.ok(Map.of("message", "If an account exists with this email, a reset link has been sent."));
-    }
-
-    @PostMapping("/reset-password")
-    public ResponseEntity<?> resetPassword(@RequestBody Map<String, String> request) {
-        try {
-            authService.resetPassword(request.get("token"), request.get("newPassword"));
-            return ResponseEntity.ok("Password reset successfully!");
-        } catch (Exception e) {
-            return ResponseEntity.status(400).body(e.getMessage());
-        }
-    }
 }

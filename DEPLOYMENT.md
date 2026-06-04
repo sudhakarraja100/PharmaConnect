@@ -67,7 +67,6 @@ Secrets and variables → Codespaces → New repository secret**.
 | Secret | What it does | Default | When to set |
 |---|---|---|---|
 | `DB_PASSWORD` | MySQL root password (used by both the DB container and the backend connection) | `pharmaconnect_dev` | Only if you're sharing the codespace publicly and want a non-default password |
-| `BREVO_API_KEY` | Brevo (Sendinblue) API key for password-reset emails | `DUMMY_VALUE` | If you want forgot/reset-password to actually send emails. Without this, the flow works UI-side but no email gets sent |
 | `CORS_ORIGINS` | Comma-separated allowed CORS origins | `http://localhost:4200,https://*.app.github.dev` | Only if you change defaults — the wildcard pattern already covers all Codespaces URLs |
 
 These are picked up automatically by the container as environment variables —
